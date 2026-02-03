@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Akkudu 💖</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 50%, #FFE5EC 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Background */
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0;
+            animation: float-up 8s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.5);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) scale(1.2);
+            }
+        }
+
+        /* Generate multiple hearts */
+        .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart:nth-child(2) { left: 20%; animation-delay: 1.5s; }
+        .heart:nth-child(3) { left: 30%; animation-delay: 3s; }
+        .heart:nth-child(4) { left: 40%; animation-delay: 4.5s; }
+        .heart:nth-child(5) { left: 50%; animation-delay: 2s; }
+        .heart:nth-child(6) { left: 60%; animation-delay: 3.5s; }
+        .heart:nth-child(7) { left: 70%; animation-delay: 1s; }
+        .heart:nth-child(8) { left: 80%; animation-delay: 5s; }
+        .heart:nth-child(9) { left: 90%; animation-delay: 2.5s; }
+        .heart:nth-child(10) { left: 15%; animation-delay: 4s; }
+        .heart:nth-child(11) { left: 25%; animation-delay: 5.5s; }
+        .heart:nth-child(12) { left: 35%; animation-delay: 0.5s; }
+        .heart:nth-child(13) { left: 45%; animation-delay: 6s; }
+        .heart:nth-child(14) { left: 55%; animation-delay: 1.8s; }
+        .heart:nth-child(15) { left: 65%; animation-delay: 3.2s; }
+        .heart:nth-child(16) { left: 75%; animation-delay: 4.8s; }
+        .heart:nth-child(17) { left: 85%; animation-delay: 0.8s; }
+        .heart:nth-child(18) { left: 95%; animation-delay: 2.8s; }
+
+        /* Card Styling */
+        .valentine-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .valentine-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+        }
+
+        .heart-icon {
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 40px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .card-title {
+            color: #D81B60;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .card-subtitle {
+            color: #999;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .envelope-icon {
+            font-size: 60px;
+            margin: 20px 0;
+        }
+
+        .proposal-text {
+            color: #D81B60;
+            font-size: 1.8rem;
+            font-weight: bold;
+            line-height: 1.4;
+            margin: 25px 0;
+        }
+
+        .love-message {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 20px 0 30px 0;
+        }
+
+        .sparkle {
+            display: inline-block;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.3); }
+        }
+
+        /* Button Styling */
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.6);
+        }
+
+        .btn-no {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        /* Thank You Message Styling */
+        .thank-you-message {
+            display: none;
+            opacity: 0;
+            animation: fadeIn 1s ease-in forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .thank-you-message h2 {
+            color: #D81B60;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .thank-you-message p {
+            color: #666;
+            font-size: 1.3rem;
+            line-height: 1.6;
+        }
+
+        .heart-animation {
+            font-size: 80px;
+            margin: 20px 0;
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 576px) {
+            .valentine-card {
+                padding: 30px 25px;
+            }
+
+            .card-title {
+                font-size: 2rem;
+            }
+
+            .proposal-text {
+                font-size: 1.4rem;
+            }
+
+            .btn-yes, .btn-no {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="heart">❤️</div>
+    <div class="heart">💕</div>
+    <div class="heart">💖</div>
+    <div class="heart">❤️</div>
+    <div class="heart">💕</div>
+    <div class="heart">💖</div>
+    <div class="heart">❤️</div>
+    <div class="heart">💕</div>
+    <div class="heart">💖</div>
+    <div class="heart">❤️</div>
+    <div class="heart">💕</div>
+    <div class="heart">💖</div>
+    <div class="heart">❤️</div>
+    <div class="heart">💕</div>
+    <div class="heart">💖</div>
+    <div class="heart">❤️</div>
+    <div class="heart">💕</div>
+    <div class="heart">💖</div>
+
+    <!-- Valentine Card -->
+    <div class="valentine-card">
+        <div class="heart-icon">❤️</div>
+        
+        <div id="proposalContent">
+            <h1 class="card-title">My Akkudu</h1>
+            <p class="card-subtitle">
+                💌 A special message awaits...
+            </p>
+            
+            <div class="envelope-icon">
+                💌
+            </div>
+            
+            <h2 class="proposal-text">
+                Akkudu, will you be my Valentine?
+            </h2>
+            
+            <p class="love-message">
+                Being married to you is the greatest blessing of my life. Let's celebrate our love today and always... <span class="sparkle">✨</span>
+            </p>
+            
+            <div class="button-container">
+                <button class="btn-yes" id="btnYes">
+                    💕 Yes! 💕
+                </button>
+                <button class="btn-no" id="btnNo">
+                    No
+                </button>
+            </div>
+        </div>
+
+        <div class="thank-you-message" id="thankYouMessage">
+            <div class="heart-animation">💖</div>
+            <h2>Thank You, Akkudu! 💕</h2>
+            <p>You continue to make me the happiest person in the world!</p>
+            <p style="margin-top: 15px; font-size: 1.1rem;">
+                Every day with you is a beautiful adventure! Forever and always... ✨
+            </p>
+            <div style="margin-top: 30px; font-size: 3rem;">
+                💑💕💖
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btnNo');
+        const btnYes = document.getElementById('btnYes');
+        const proposalContent = document.getElementById('proposalContent');
+        const thankYouMessage = document.getElementById('thankYouMessage');
+
+        // Function to move "No" button randomly
+        function moveButton() {
+            const card = document.querySelector('.valentine-card');
+            const cardRect = card.getBoundingClientRect();
+            const buttonContainer = document.querySelector('.button-container');
+            const containerRect = buttonContainer.getBoundingClientRect();
+            
+            // Make button absolute positioned when first moved
+            if (btnNo.style.position !== 'absolute') {
+                btnNo.style.position = 'absolute';
+            }
+            
+            // Calculate safe boundaries within the card
+            const maxX = cardRect.width - btnNo.offsetWidth - 40;
+            const maxY = cardRect.height - btnNo.offsetHeight - 40;
+            
+            // Generate random positions
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            // Apply new position
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+        }
+
+        // Move button on hover/touch
+        btnNo.addEventListener('mouseenter', moveButton);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        // Handle "Yes" button click
+        btnYes.addEventListener('click', () => {
+            // Hide proposal content
+            proposalContent.style.display = 'none';
+            
+            // Show thank you message
+            thankYouMessage.style.display = 'block';
+            
+            // Trigger confetti with hearts
+            const duration = 5000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                // Launch confetti
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff0000', '#ff69b4', '#ff1493', '#ff69b4']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff0000', '#ff69b4', '#ff1493', '#ff69b4']
+                });
+
+                // Heart shapes
+                confetti({
+                    particleCount: 2,
+                    angle: 90,
+                    spread: 180,
+                    startVelocity: 30,
+                    shapes: ['circle'],
+                    colors: ['#ff0000', '#ff69b4', '#ff1493'],
+                    origin: { y: 0.6 }
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            // Additional big burst
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff0000', '#ff69b4', '#ff1493', '#ffc0cb', '#ff69b4']
+            });
+        });
+    </script>
+</body>
+</html>
